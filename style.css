@@ -1,0 +1,184 @@
+/* =========================================
+   ★色設定エリア★
+   ここで色を変更すると、ページ全体に反映されます
+   ========================================= */
+:root {
+    /* メインカラー（枠線、ボタンなど） */
+    --primary-color: #000000;
+    
+    /* 濃いメインカラー（ロゴ、見出し文字） */
+    --primary-dark: #ffffff;
+    
+    /* 薄いアクセントカラー（下線など） */
+    --primary-light: #81C784;
+    
+    /* ボタンをホバーしたときの色 */
+    --button-hover: #45a049;
+    
+    /* ページ全体の背景色 */
+    --bg-color: #252525;
+    
+    /* 基本の文字色 */
+    --text-main: #ffffff;
+    --text-sub: #ffffff;
+}
+
+/* 基本設定 */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Arial, "Hiragino Kaku Gothic ProN", "Hiragino Sans", Meiryo, sans-serif;
+    
+    /* 変数を使用 */
+    background-color: var(--bg-color); 
+    color: var(--text-main);
+}
+
+.fixed-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #3b3b3b;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    box-sizing: border-box;
+}
+
+.header-logo {
+    font-size: 1.2rem;
+    font-weight: bold;
+    
+    /* 変数を使用 */
+    color: var(--primary-dark);
+}
+
+/* ヒーローセクション */
+header {
+    /* グラデーションの色味も調整したい場合はここを変更しますが、今回は画像のフィルタとして黒っぽく残しています */
+    background-image: linear-gradient(rgba(46, 46, 46, 0.4), rgba(0, 50, 0, 0.4)), url('image/S__55934978.jpg');
+    background-size: cover;
+    background-position: center;
+    height: 60vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 3.5rem;
+    margin: 0;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+    letter-spacing: 0.1em;
+}
+
+/* メインコンテンツエリア */
+main {
+    max-width: 1000px;
+    margin: 50px auto;
+    padding: 0 20px;
+}
+
+/* 2x2のグリッドレイアウト */
+.grid-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+/* カードデザイン */
+.card {
+    background-color: #252525;
+    
+    /* 変数を使用 */
+    border: 2px solid var(--primary-color);
+    
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+    opacity: 0;
+    animation: fadeIn 1s forwards;
+}
+
+/* カーソルホバー時 */
+.card:hover {
+    transform: translateY(-5px);
+    /* 影の色を少し緑っぽくしていますが、汎用的にするなら rgba(0,0,0,0.2) でもOK */
+    box-shadow: 0 8px 15px rgba(0,100,0,0.2);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #000000;
+}
+
+/* テキストエリア */
+.card-content {
+    padding: 20px;
+}
+
+.card-title {
+    /* 変数を使用 */
+    color: var(--primary-dark);
+    border-bottom: 2px solid var(--primary-light);
+    
+    font-size: 1.5rem;
+    margin-top: 0;
+    margin-bottom: 10px;
+    display: inline-block;
+}
+
+.card-text {
+    line-height: 1.6;
+    /* 変数を使用 */
+    color: var(--text-sub);
+    font-size: 0.95rem;
+}
+
+/* ボタンのデザイン */
+.action-btn {
+    display: block;
+    margin-top: 15px;
+    
+    /* 変数を使用 */
+    background-color: var(--primary-color);
+    
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    width: auto;
+    font-size: 1rem;
+    text-decoration: none;
+    text-align: center;
+}
+
+.action-btn:hover {
+    /* 変数を使用 */
+    background-color: var(--button-hover);
+}
+
+/* レスポンシブ対応 */
+@media (max-width: 768px) {
+    .grid-container {
+        grid-template-columns: 1fr;
+    }
+    header h1 {
+        font-size: 2rem;
+    }
+}
+
+/* フェードインアニメーション定義 */
+@keyframes fadeIn {
+    to { opacity: 1; }
+}

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Saver</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Web Link Saver</h1>
+    </header>
+
+    <div class="container">
+        <div class="input-area">
+            <div class="input-group">
+                <label for="siteName">サイト名</label>
+                <input type="text" id="siteName" placeholder="例: Google">
+            </div>
+
+            <div class="input-group">
+                <label for="siteUrl">URL</label>
+                <input type="url" id="siteUrl" placeholder="例: https://google.com">
+            </div>
+
+            <button id="addBtn">完了 (保存)</button>
+        </div>
+
+        <ul id="linkList">
+            </ul>
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
